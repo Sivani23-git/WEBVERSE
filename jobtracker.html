@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Tracker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      min-height: 100vh;
+      background-color: #e8f0fe;
+    }
+
+    .sidebar {
+      width: 250px;
+      background-color: #2c3e50;
+      color: white;
+      padding: 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .sidebar h2 {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #1abc9c;
+    }
+
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      padding: 12px 15px;
+      display: block;
+      font-size: 18px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background-color: #1abc9c;
+    }
+
+    .main-content {
+      flex-grow: 1;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: #ffffff;
+    }
+
+    .section {
+      width: 90%;
+      max-width: 900px;
+      display: none;
+      background: #fff;
+      padding: 30px;
+      margin-top: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .job-item {
+      background-color: #f9f9f9;
+      padding: 20px;
+      margin: 15px 0;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      text-align: left;
+    }
+
+    .job-item:hover {
+      background-color: #ececec;
+    }
+
+    h2 {
+      color: #2c3e50;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #3498db;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+    }
+
+    input[type="file"] {
+      margin-top: 10px;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+      }
+      .main-content {
+        padding: 20px;
+      }
+    }
+
+    .home-info {
+      text-align: left;
+      margin-top: 20px;
+      line-height: 1.6;
+    }
+
+    .highlight-box {
+      background-color: #f1f9ff;
+      border-left: 5px solid #1abc9c;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 8px;
+    }
+    .job-card {
+  background-color: #f9f9f9;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+.job-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+.section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.section.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+    </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>Job Tracker</h2>
+    <a onclick="showSection('home')" class="active">Home</a>
+    <a onclick="showSection('resume-prep')">Resume Preparation</a>
+    <a onclick="showSection('job-search')">Job Search</a>
+    <a onclick="showSection('available-jobs')">Available Jobs</a>
+  </div>
+
+  <div class="main-content">
+    <div id="home" class="section active" style="width: 90%; max-width: 1000px; text-align: left;">
+      <h2 style="font-size: 2.5rem; margin-bottom: 10px; color: #2c3e50;">Welcome to <span style="color: #3498db;">Job Tracker</span> 🚀</h2>
+      <p style="font-size: 1.1rem; color: #555;">Your smart companion for job hunting — organized, efficient, and built just for you.</p>
+    
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 30px;">
+        <div style="background: linear-gradient(145deg, #e0f7fa, #ffffff); padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+          <h3 style="color: #1abc9c;">📤 Upload Your Resume</h3>
+          <p>Get started by uploading your resume so we can match you with the right jobs.</p>
+        </div>
+        <div style="background: linear-gradient(145deg, #fce4ec, #ffffff); padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+          <h3 style="color: #e91e63;">🔍 Smart Job Matching</h3>
+          <p>Our AI analyzes your skills and shows you the most relevant job listings.</p>
+        </div>
+        <div style="background: linear-gradient(145deg, #ede7f6, #ffffff); padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+          <h3 style="color: #8e44ad;">📆 Stay Organized</h3>
+          <p>Track exams, interviews, and applications all in one dashboard.</p>
+        </div>
+        <div style="background: linear-gradient(145deg, #fff3e0, #ffffff); padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+          <h3 style="color: #e67e22;">📝 Resume Boost</h3>
+          <p>Get pro tips to improve your resume and make a great first impression.</p>
+        </div>
+      </div>
+    
+      <div style="margin-top: 40px; background-color: #ecf0f1; padding: 20px; border-left: 5px solid #3498db; border-radius: 10px;">
+        <strong>💡 Why Job Tracker?</strong>
+        <ul style="margin-left: 20px; margin-top: 10px;">
+          <li>✨ Personalized job matching</li>
+          <li>✨ Clean and intuitive interface</li>
+          <li>✨ All job data in one place</li>
+          <li>✨ Resume guidance for all levels</li>
+        </ul>
+      </div>
+    </div>
+    <div id="resume-prep" class="section" style="width: 90%; max-width: 1000px; text-align: left;">
+      <h2 style="font-size: 2.2rem; margin-bottom: 15px; color: #34495e;">📝 Resume Preparation</h2>
+      <p style="font-size: 1.1rem; color: #555;">Let your resume speak for you. Here's how to make it powerful and professional.</p>
+    
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 25px;">
+        <div style="flex: 1; min-width: 280px; background-color: #e0f7fa; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+          <h3 style="color: #00796b;">✅ Do's</h3>
+          <ul style="padding-left: 20px;">
+            <li>Tailor for each job</li>
+            <li>Use active verbs (e.g., Led, Created)</li>
+            <li>Focus on accomplishments</li>
+            <li>Use clean, modern fonts</li>
+            <li>Keep formatting consistent</li>
+          </ul>
+        </div>
+    
+        <div style="flex: 1; min-width: 280px; background-color: #ffebee; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+          <h3 style="color: #c62828;">❌ Don'ts</h3>
+          <ul style="padding-left: 20px;">
+            <li>Don't lie or exaggerate</li>
+            <li>Don't clutter with irrelevant info</li>
+            <li>Don't use Comic Sans 😬</li>
+            <li>Don’t list personal data</li>
+            <li>Don’t go over 2 pages</li>
+          </ul>
+        </div>
+      </div>
+    
+      <h3 style="margin-top: 40px; color: #2980b9;">📄 Real Examples</h3>
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+        <div style="background-color: #f4f9ff; padding: 15px; border-radius: 8px; border-left: 5px solid #1abc9c;">
+          <strong>❌ Before:</strong> Responsible for handling customer emails.<br />
+          <strong>✅ After:</strong> Resolved over 150 customer support emails weekly with a 98% satisfaction rating.
+        </div>
+    
+        <div style="background-color: #f4f9ff; padding: 15px; border-radius: 8px; border-left: 5px solid #1abc9c;">
+          <strong>❌ Before:</strong> Worked on web projects.<br />
+          <strong>✅ After:</strong> Developed and deployed 3 full-stack web apps using React and Node.js, improving client reach by 40%.
+        </div>
+      </div>
+    
+      <h3 style="margin-top: 40px; color: #2c3e50;">💼 Resume Structure</h3>
+      <ul style="padding-left: 20px;">
+        <li><strong>Header:</strong> Name, contact info, LinkedIn/GitHub</li>
+        <li><strong>Summary:</strong> 2-3 lines about your career focus</li>
+        <li><strong>Experience:</strong> Recent jobs with impact-driven bullets</li>
+        <li><strong>Education:</strong> Degree, college, year</li>
+        <li><strong>Skills:</strong> Tools, languages, soft skills</li>
+      </ul>
+    
+      <div style="background-color: #eafaf1; margin-top: 25px; padding: 15px; border-left: 5px solid #27ae60; border-radius: 10px;">
+        🔍 <strong>Tip:</strong> Use job-specific keywords from the job description. This helps your resume pass ATS (Applicant Tracking Systems).
+      </div>
+    </div>
+    <div id="job-search" class="section" style="width: 90%; max-width: 1000px; text-align: left;">
+      <h2 style="font-size: 2.2rem; margin-bottom: 15px; color: #2c3e50;">🔎 Job Search</h2>
+      <p style="font-size: 1.1rem; color: #555;">Upload your resume to explore relevant job opportunities tailored to your skills.</p>
+    
+      <div style="background: #f0faff; padding: 20px; border-radius: 12px; margin-top: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+        <h3 style="color: #3498db;">📤 Upload Resume</h3>
+        <p>Our AI scans your resume to find matching job roles based on your experience, skills, and keywords.</p>
+        <input type="file" id="resumeFile" accept=".pdf,.doc,.docx" style="margin-top: 10px;" />
+        <br />
+        <button onclick="findJobs()">Find Jobs</button>
+      </div>
+    
+      <div style="margin-top: 40px;">
+        <h3 style="color: #2c3e50;">🏢 How Companies Use Your Resume</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
+          <div style="background-color: #e8f5e9; border-left: 5px solid #4caf50; padding: 15px; border-radius: 10px;">
+            <h4 style="color: #388e3c;">📋 Keyword Matching</h4>
+            <p>Most companies use ATS (Applicant Tracking Systems) to filter resumes by specific keywords related to the job role.</p>
+          </div>
+          <div style="background-color: #fff3e0; border-left: 5px solid #fb8c00; padding: 15px; border-radius: 10px;">
+            <h4 style="color: #ef6c00;">🎯 Role Alignment</h4>
+            <p>Recruiters look for clearly defined experience that aligns with the job responsibilities in their listings.</p>
+          </div>
+          <div style="background-color: #ede7f6; border-left: 5px solid #8e24aa; padding: 15px; border-radius: 10px;">
+            <h4 style="color: #6a1b9a;">📈 Impact-Oriented Results</h4>
+            <p>Resumes that show measurable achievements (e.g., “increased sales by 25%”) stand out more.</p>
+          </div>
+          <div style="background-color: #fce4ec; border-left: 5px solid #ec407a; padding: 15px; border-radius: 10px;">
+            <h4 style="color: #ad1457;">🧠 Soft & Technical Skills</h4>
+            <p>Balanced mention of technical proficiencies and soft skills gives a well-rounded profile for hiring managers.</p>
+          </div>
+        </div>
+      </div>
+    
+      <div style="background-color: #fffbe6; padding: 15px; margin-top: 40px; border-left: 5px solid #fbc02d; border-radius: 10px;">
+        🔍 <strong>Tip:</strong> Always tailor your resume for the specific job you're applying to by echoing the language in the job description.
+      </div>
+    </div>
+    
+
+    <div id="available-jobs" class="section" style="width: 90%; max-width: 1000px;">
+      <h2 style="font-size: 2.2rem; margin-bottom: 20px; color: #2c3e50;">📌 Available Jobs</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+        <!-- Each Job Card -->
+        <div class="job-card" onclick="showJobDetails('Software Engineer')">
+          <h3>👨‍💻 Software Engineer</h3>
+          <p><strong>Company:</strong> Infosys</p>
+        </div>
+        <div class="job-card" onclick="showJobDetails('Data Scientist')">
+          <h3>📊 Data Scientist</h3>
+          <p><strong>Company:</strong> TCS</p>
+        </div>
+        <div class="job-card" onclick="showJobDetails('Marketing Manager')">
+          <h3>📈 Marketing Manager</h3>
+          <p><strong>Company:</strong> HDFC Bank</p>
+        </div>
+        <div class="job-card" onclick="showJobDetails('Mechanical Engineer')">
+          <h3>🛠️ Mechanical Engineer</h3>
+          <p><strong>Company:</strong> Tata Motors</p>
+        </div>
+        <div class="job-card" onclick="showJobDetails('HR Executive')">
+          <h3>🧑‍💼 HR Executive</h3>
+          <p><strong>Company:</strong> Wipro</p>
+        </div>
+        <div class="job-card" onclick="showJobDetails('Cyber Security Analyst')">
+          <h3>🛡️ Cyber Security Analyst</h3>
+          <p><strong>Company:</strong> IBM</p>
+        </div>
+        <div class="job-card" onclick="showJobDetails('UX Designer')">
+          <h3>🎨 UX Designer</h3>
+          <p><strong>Company:</strong> Adobe</p>
+        </div>
+        <div class="job-card" onclick="showJobDetails('Financial Analyst')">
+          <h3>💼 Financial Analyst</h3>
+          <p><strong>Company:</strong> Deloitte</p>
+        </div>
+        <div class="job-card" onclick="showJobDetails('Cloud Engineer')">
+          <h3>☁️ Cloud Engineer</h3>
+          <p><strong>Company:</strong> Amazon AWS</p>
+        </div>
+        <div class="job-card" onclick="showJobDetails('Business Analyst')">
+         <h3>📊 Business Analyst</h3>
+         <p><strong>Company:</strong> Accenture</p>
+        </div>
+        <div class="job-card" onclick="showJobDetails('Graphic Designer')">
+          <h3>🖌️ Graphic Designer</h3>
+          <p><strong>Company:</strong> Canva</p>
+        </div>
+        <div class="job-card" onclick="showJobDetails('AI Research Intern')">
+          <h3>🤖 AI Research Intern</h3>
+          <p><strong>Company:</strong> OpenAI</p>
+        </div>
+        <div class="job-card" onclick="showJobDetails('Project Manager')">
+          <h3>🗂️ Project Manager</h3>
+          <p><strong>Company:</strong> Capgemini</p>
+        </div>
+        <div class="job-card" onclick="showJobDetails('Front-End Developer')">
+          <h3>💻 Front-End Developer</h3>
+          <p><strong>Company:</strong> Google</p>
+        </div>
+
+      </div>
+    </div>
+    
+    <div id="jobDetails" class="section" style="width: 90%; max-width: 800px;">
+      <h2 style="font-size: 2rem; margin-bottom: 20px; color: #2c3e50;">🔍 Job Details</h2>
+      <div style="background-color: #f4f9ff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+        <h3 id="jobTitle" style="color: #2980b9;"></h3>
+        <p><strong>🏢 Company:</strong> <span id="jobCompany"></span></p>
+        <p><strong>📍 Location:</strong> <span id="jobLocation"></span></p>
+        <p><strong>🧠 Skills Required:</strong> <span id="jobSkills"></span></p>
+        <p><strong>📝 Examination Date:</strong> <span id="examDate"></span></p>
+        <p><strong>🎤 Interview Date:</strong> <span id="interviewDate"></span></p>
+      </div>
+    </div>
+    
+
+  <script>
+    const jobData = {
+      "Software Engineer": {
+        company: "Infosys",
+        location: "Hyderabad",
+        skills: "Java, Spring Boot",
+        examDate: "April 15, 2025",
+        interviewDate: "April 25, 2025"
+      },
+      "Data Scientist": {
+        company: "TCS",
+        location: "Bangalore",
+        skills: "Python, Data Analysis",
+        examDate: "April 20, 2025",
+        interviewDate: "April 30, 2025"
+      },
+      "Marketing Manager": {
+        company: "HDFC Bank",
+        location: "Mumbai",
+        skills: "SEO, Market Analysis, Digital Marketing",
+        examDate: "May 5, 2025",
+        interviewDate: "May 15, 2025"
+      },
+      "Mechanical Engineer": {
+        company: "Tata Motors",
+        location: "Pune",
+        skills: "AutoCAD, SolidWorks, Design Analysis",
+        examDate: "May 10, 2025",
+        interviewDate: "May 20, 2025"
+      },
+      "HR Executive": {
+        company: "Wipro",
+        location: "Chennai",
+        skills: "Recruitment, Employee Relations, Training & Development",
+        examDate: "May 18, 2025",
+        interviewDate: "May 28, 2025"
+      },
+      "Cyber Security Analyst": {
+        company: "IBM",
+        location: "Delhi",
+        skills: "Network Security, Ethical Hacking, Risk Assessment",
+        examDate: "June 1, 2025",
+        interviewDate: "June 10, 2025"
+      },
+
+      "UX Designer": {
+  company: "Adobe",
+  location: "Remote",
+  skills: "Figma, UX Research, Wireframing",
+  examDate: "April 22, 2025",
+  interviewDate: "May 2, 2025"
+},
+"Financial Analyst": {
+  company: "Deloitte",
+  location: "Mumbai",
+  skills: "Financial Modeling, Excel, Market Research",
+  examDate: "April 28, 2025",
+  interviewDate: "May 8, 2025"
+},
+"Cloud Engineer": {
+  company: "Amazon AWS",
+  location: "Hyderabad",
+  skills: "AWS, Docker, Kubernetes, DevOps",
+  examDate: "May 6, 2025",
+  interviewDate: "May 16, 2025"
+},
+"Business Analyst": {
+  company: "Accenture",
+  location: "Bangalore",
+  skills: "SQL, Data Interpretation, Stakeholder Management",
+  examDate: "May 12, 2025",
+  interviewDate: "May 22, 2025"
+},
+"Graphic Designer": {
+  company: "Canva",
+  location: "Remote",
+  skills: "Adobe Suite, Typography, Branding",
+  examDate: "May 18, 2025",
+  interviewDate: "May 28, 2025"
+},
+"AI Research Intern": {
+  company: "OpenAI",
+  location: "San Francisco",
+  skills: "Python, NLP, Research Papers, ML Frameworks",
+  examDate: "June 1, 2025",
+  interviewDate: "June 12, 2025"
+},
+"Project Manager": {
+  company: "Capgemini",
+  location: "Delhi",
+  skills: "Agile, Jira, Risk Management",
+  examDate: "June 4, 2025",
+  interviewDate: "June 15, 2025"
+},
+"Front-End Developer": {
+  company: "Google",
+  location: "Bangalore",
+  skills: "HTML, CSS, JavaScript, React",
+  examDate: "June 10, 2025",
+  interviewDate: "June 20, 2025"
+}
+
+    };
+
+    function showSection(sectionId) {
+      document.querySelectorAll('.section').forEach(section => {
+        section.classList.remove('active');
+      });
+      document.getElementById(sectionId).classList.add('active');
+
+      document.querySelectorAll('.sidebar a').forEach(link => {
+        link.classList.remove('active');
+      });
+      event.target.classList.add('active');
+    }
+
+    function findJobs() {
+      if (document.getElementById('resumeFile').files.length > 0) {
+        showSection('available-jobs');
+      } else {
+        alert("Please upload a resume first.");
+      }
+    }
+
+    function showJobDetails(jobTitle) {
+      const details = jobData[jobTitle];
+      document.getElementById('jobTitle').innerText = jobTitle;
+      document.getElementById('jobCompany').innerText = details.company;
+      document.getElementById('jobLocation').innerText = details.location;
+      document.getElementById('jobSkills').innerText = details.skills;
+      document.getElementById('examDate').innerText = details.examDate;
+      document.getElementById('interviewDate').innerText = details.interviewDate;
+
+      showSection('jobDetails');
+    }
+  </script>
+</body>
+</html>

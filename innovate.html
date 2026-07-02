@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INNOVATE HUB</title>
+    <style>
+     body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #d4fc79, #96e6a1);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.container {
+    width: 90%;
+    max-width: 1200px; /* Increased max width for landscape view */
+    margin: 40px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease-in-out;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+
+h2 {
+    color: #1e1e2f;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 28px;
+}
+
+h3 {
+    margin-top: 30px;
+    color: #333;
+    font-size: 20px;
+    border-bottom: 2px solid #00b894;
+    padding-bottom: 5px;
+}
+
+input, textarea, button {
+    flex: 1 1 calc(48% - 20px);
+    min-width: 280px;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: all 0.2s ease-in-out;
+}
+
+
+input:focus, textarea:focus {
+    border-color: #00c896;
+    outline: none;
+    box-shadow: 0 0 8px rgba(0, 200, 150, 0.4);
+}
+
+button {
+    background: linear-gradient(45deg, #00b894, #00cec9);
+    color: white;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+button:hover {
+    background: linear-gradient(45deg, #0984e3, #6c5ce7);
+    transform: scale(1.03);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+th, td {
+    border: 1px solid #e0e0e0;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: linear-gradient(to right, #00b894, #00cec9);
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+.hidden {
+    display: none;
+}
+
+.container button:not(:last-child) {
+    margin-bottom: 10px;
+}
+
+#idea-details-table table {
+    margin-bottom: 20px;
+}
+.role-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 25px 0;
+}
+
+@media screen and (min-width: 768px) {
+    .role-info {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    .role-box {
+        flex: 1 1 30%;
+    }
+}
+
+
+.role-box {
+    padding: 20px 25px;
+    border-radius: 14px;
+    color: white;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.6;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeIn 0.6s ease;
+}
+
+.role-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+.role-box h4 {
+    margin: 0 0 12px 0;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+}
+
+.student-role {
+    background: linear-gradient(135deg, #f8b815, #f30418);
+}
+
+.faculty-role {
+    background: linear-gradient(135deg, #b01eff, #e13fa0);
+}
+
+.funder-role {
+    background: linear-gradient(135deg, #f6d365, #fda085);
+    color: #2c2c2c;
+}
+
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+    </style>
+    
+</head>
+<body>
+    <div class="container" id="login-page">
+        <h2>INNOVATE HUB</h2>
+        <H3>CHOOSE YOUR ROLE</H3>
+        <div class="role-info">
+            <div class="role-box student-role">
+                <h4>🎓 Student</h4>
+                <p>As a student, you are the innovator. Submit your creative startup ideas by providing a title, description, and estimated funding requirements. Add your name, roll number, and year of study. Once submitted, your idea becomes visible to faculty for review and funders for potential investment. This is your platform to shine!</p>
+                <button onclick="setRole('student')">Student</button>
+            </div>
+            <div class="role-box faculty-role">
+                <h4>👩‍🏫 Faculty</h4>
+                <p>As a faculty member, you guide innovation. Review the submitted student ideas and provide insightful feedback based on feasibility, relevance, and impact. Share your expertise to help students refine their concepts and prepare them for real-world implementation. Your feedback plays a key role in shaping future startups.</p>
+                <button onclick="setRole('faculty')">Faculty</button>
+            </div>
+            <div class="role-box funder-role">
+                <h4>💰 Funder</h4>
+                <p>As a funder, you empower innovation. Browse through student ideas and contribute financial support to those you believe in. Input your name, the startup ID, and the funding amount. Help bridge the gap between creativity and execution by investing in the next generation of changemakers.</p>
+                <button onclick="setRole('funder')">Funder</button>
+            </div>
+        </div>
+    </div>   
+
+    <div class="container hidden" id="student-page">
+    <h2>Student Portal</h2>
+    <form action="http://localhost/student_submit.php" method="POST">
+        <input type="text" name="startup_id" placeholder="Startup ID" required>
+        <input type="text" name="idea_title" placeholder="Idea Title" required>
+        <textarea name="idea_description" placeholder="Idea Description" required></textarea>
+        <input type="text" name="student_name" placeholder="Student Name" required>
+        <input type="text" name="student_roll" placeholder="Roll Number" required>
+        <input type="text" name="student_year" placeholder="Year of Study" required>
+        <input type="number" name="requested_funds" placeholder="Requested Funding Amount" required>
+        <button type="submit">Submit Idea</button>
+    </form>
+    <button onclick="goToLogin()">Back</button>
+</div>
+
+
+    <div class="container hidden" id="faculty-page">
+    <h2>Faculty Portal</h2>
+    <form action="http://localhost/faculty_feedback.php" method="POST">
+        <input type="text" name="idea_id" placeholder="Startup ID" required>
+        <input type="text" name="faculty_name" placeholder="Faculty Name" required>
+        <input type="text" name="faculty_dept" placeholder="Department" required>
+        <textarea name="faculty_feedback" placeholder="Feedback" required></textarea>
+        <button type="submit">Submit Feedback</button>
+    </form>
+    <button onclick="goToLogin()">Back</button>
+</div>
+
+
+    <div class="container hidden" id="funder-page">
+    <h2>Funder Portal</h2>
+    <form action="http://localhost/funder_contribute.php" method="POST">
+        <input type="text" name="funding_id" placeholder="Startup ID" required>
+        <input type="text" name="funder_name" placeholder="Funder Name" required>
+        <input type="number" name="funding_amount" placeholder="Funding Amount" required>
+        <button type="submit">Provide Funding</button>
+    </form>
+    <button onclick="goToLogin()">Back</button>
+</div>
+
+
+    <div class="container hidden" id="idea-details-page">
+        <h2>Idea Details</h2>
+        <table id="idea-details-table"></table>
+        <button onclick="goBack()">Go Back</button>
+    </div>
+
+    <script>
+        let ideas = {};
+
+        function setRole(role) {
+            document.querySelectorAll('.container').forEach(c => c.classList.add('hidden'));
+            document.getElementById(`${role}-page`).classList.remove('hidden');
+            updateIdeaList();
+        }
+
+        function goBack() {
+            document.querySelectorAll('.container').forEach(c => c.classList.add('hidden'));
+            document.getElementById('login-page').classList.remove('hidden');
+        }
+
+        function goToLogin() {
+            document.querySelectorAll('.container').forEach(c => c.classList.add('hidden'));
+            document.getElementById('login-page').classList.remove('hidden');
+        }
+
+        function submitIdea() {
+    let id = document.getElementById('startup-id').value;
+    ideas[id] = {
+        title: document.getElementById('idea-title').value,
+        description: document.getElementById('idea-description').value,
+        studentName: document.getElementById('student-name').value,
+        studentRoll: document.getElementById('student-roll').value,
+        studentYear: document.getElementById('student-year').value,
+        requestedFunds: parseFloat(document.getElementById('requested-funds').value) || 0,
+        fundings: [],
+        feedbacks: []
+    };
+    alert('Idea submitted successfully!');
+    updateIdeaList();
+    goToLogin();
+}
+
+
+function submitFeedback() {
+    let id = document.getElementById('idea-id').value;
+    if (ideas[id]) {
+        const feedbackEntry = {
+            facultyName: document.getElementById('faculty-name').value,
+            facultyDept: document.getElementById('faculty-dept').value,
+            feedback: document.getElementById('faculty-feedback').value
+        };
+        ideas[id].feedbacks.push(feedbackEntry);
+        alert('Feedback submitted successfully!');
+        updateIdeaList();
+    } else {
+        alert('Invalid Startup ID!');
+    }
+}
+
+function submitFunding() {
+    let id = document.getElementById('funding-id').value;
+    let amount = parseFloat(document.getElementById('funding-amount').value) || 0;
+    if (ideas[id]) {
+        const funderEntry = {
+            funderName: document.getElementById('funder-name').value,
+            amount: amount
+        };
+        ideas[id].fundings.push(funderEntry);
+        alert('Funding provided successfully!');
+        updateIdeaList();
+    } else {
+        alert('Invalid Startup ID!');
+    }
+}
+
+
+        function updateIdeaList() {
+            let ideaListHtml = `<table><tr><th>Startup ID</th><th>Title</th><th>Student Name</th><th>Year</th><th>Actions</th></tr>`;
+            for (let id in ideas) {
+                ideaListHtml += `<tr><td>${id}</td><td>${ideas[id].title}</td><td>${ideas[id].studentName}</td><td>${ideas[id].studentYear}</td><td><button onclick="viewIdea('${id}')">View</button></td></tr>`;
+            }
+            ideaListHtml += `</table>`;
+            document.querySelectorAll('#idea-list').forEach(el => el.innerHTML = ideaListHtml);
+        }
+        function viewIdea(id) {
+    if (ideas[id]) {
+        let totalFunded = ideas[id].fundings.reduce((sum, f) => sum + f.amount, 0);
+        let fundingStatus = totalFunded >= ideas[id].requestedFunds ? "Reached" : "Not Reached";
+
+        let studentDetails = `
+            <h3>Startup Details</h3>
+            <table>
+                <tr><th>Startup ID</th><td>${id}</td></tr>
+                <tr><th>Title</th><td>${ideas[id].title}</td></tr>
+                <tr><th>Description</th><td>${ideas[id].description}</td></tr>
+                <tr><th>Student Name</th><td>${ideas[id].studentName}</td></tr>
+                <tr><th>Roll Number</th><td>${ideas[id].studentRoll}</td></tr>
+                <tr><th>Year</th><td>${ideas[id].studentYear}</td></tr>
+            </table>
+        `;
+
+        let facultyDetails = `<h3>Faculty Feedbacks</h3><table><tr><th>Name</th><th>Department</th><th>Feedback</th></tr>`;
+        if (ideas[id].feedbacks.length > 0) {
+            ideas[id].feedbacks.forEach(f => {
+                facultyDetails += `<tr><td>${f.facultyName}</td><td>${f.facultyDept}</td><td>${f.feedback}</td></tr>`;
+            });
+        } else {
+            facultyDetails += `<tr><td colspan="3">No Feedback Yet</td></tr>`;
+        }
+        facultyDetails += `</table>`;
+
+        let funderDetails = `<h3>Funder Contributions</h3><table><tr><th>Funder Name</th><th>Amount</th></tr>`;
+        if (ideas[id].fundings.length > 0) {
+            ideas[id].fundings.forEach(f => {
+                funderDetails += `<tr><td>${f.funderName}</td><td>${f.amount}</td></tr>`;
+            });
+        } else {
+            funderDetails += `<tr><td colspan="2">No Funding Yet</td></tr>`;
+        }
+        funderDetails += `
+            <tr><th>Total Funded</th><td>${totalFunded}</td></tr>
+            <tr><th>Requested Funds</th><td>${ideas[id].requestedFunds}</td></tr>
+            <tr><th>Funding Status</th><td>${fundingStatus}</td></tr>
+            </table>`;
+
+        document.getElementById('idea-details-table').innerHTML = studentDetails + facultyDetails + funderDetails;
+        document.querySelectorAll('.container').forEach(c => c.classList.add('hidden'));
+        document.getElementById('idea-details-page').classList.remove('hidden');
+    } else {
+        alert('Idea not found!');
+    }
+}
+
+
+
+    </script>
+</body>
+</html>

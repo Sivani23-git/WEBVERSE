@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WEBVERSE - Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    .title-font {
+  font-family: 'Orbitron', sans-serif;
+}
+
+    body {
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 0 30px rgba(255, 255, 255, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .glass:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 40px rgba(255, 255, 255, 0.1);
+    }
+    .gradient-text {
+      background: linear-gradient(to right, #8b5cf6, #3b82f6, #06b6d4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .main-bg-dark {
+      background: radial-gradient(ellipse at center, #0f0f1a 0%, #0a0a12 100%);
+      color: white;
+    }
+    .main-bg-light {
+      background: radial-gradient(ellipse at center, #f1f5f9 0%, #e0e7ff 100%);
+      color: #0a0a12;
+    }
+    .hero-btn {
+      background: linear-gradient(to right, #6366f1, #3b82f6);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hero-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(99, 102, 241, 0.5);
+    }
+    input, textarea {
+      color: inherit;
+      background-color: transparent;
+      border: 1px solid currentColor;
+      padding: 0.5rem;
+      border-radius: 0.5rem;
+    }
+    @keyframes fadeInZoom {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.animate-fadeInZoom {
+  animation: fadeInZoom 1.2s ease-out forwards;
+}
+
+  </style>
+</head>
+<body class="main-bg-dark min-h-screen flex flex-col" id="body">
+
+  <!-- Navigation -->
+  <nav class="w-full px-6 py-4 flex justify-between items-center bg-black bg-opacity-40 backdrop-blur-md fixed top-0 z-50">
+    <h1 class="text-2xl font-bold gradient-text title-font">WEBVERSE</h1>   
+     <ul class="flex space-x-6 text-white font-medium">
+      <li><a href="#" data-section="home" class="nav-link hover:text-indigo-400">Home</a></li>
+      <li><a href="#" data-section="about" class="nav-link hover:text-indigo-400">About</a></li>
+      <li><a href="#" data-section="features" class="nav-link hover:text-indigo-400">Features</a></li>
+      <li><a href="#" data-section="contact" class="nav-link hover:text-indigo-400">Contact</a></li>
+    </ul>
+    <button onclick="toggleMode()" id="toggleBtn" class="ml-4 text-white border px-3 py-1 rounded-lg hover:bg-white hover:text-black transition">🌙</button>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="home" class="relative h-screen w-full">
+    <!-- Fullscreen Background Image -->
+    <div class="absolute inset-0">
+      <img
+        src="C:\WEBVERSE\WEBVERSE.png"
+        alt="WEBVERSE Background"
+        class="w-full h-full object-cover object-center"
+      />
+      <!-- Optional overlay for contrast -->
+      <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+    </div>
+    <!-- Hero Content -->
+    <div class="relative z-10 flex flex-col items-center text-center h-full text-white px-6 animate-fadeInZoom"
+    style="justify-content: flex-end; padding-bottom: 10vh;">
+
+      <p class="text-lg md:text-xl max-w-2xl mb-6 text-gray-200">A universe of powerful, interactive, and innovative digital tools for creators, students, and dreamers.✨</p>
+      <a href="#" data-section="features" class="hero-btn nav-link">🌐 Explore Features</a>
+    </div>
+  
+    <!-- Footer -->
+    <footer class="absolute bottom-4 left-0 w-full text-center text-sm text-gray-300 z-10">
+      © 2025 WEBVERSE Projects. All rights reserved.
+    </footer>
+  </header>
+  
+  
+
+  <!-- About Section -->
+  <section id="about" class="hidden max-w-4xl mx-auto px-6 py-16 text-center">
+    <h2 class="text-4xl font-bold gradient-text mb-6">About WEBVERSE</h2>
+    <p class="text-lg mb-4">
+      <span class="font-semibold text-indigo-300">WEBVERSE</span> is an all-in-one digital ecosystem crafted to enhance productivity, creativity, and connectivity.
+    </p>
+    <p class="text-lg mb-4">
+      Designed for students, developers, and creators, WEBVERSE provides an intuitive environment where innovation meets utility.
+    </p>
+    <p class="text-lg mb-4">
+      Inside WEBVERSE, you’ll find:
+    </p>
+    <ul class="text-left text-lg list-disc list-inside space-y-2 max-w-xl mx-auto mb-6">
+      <li>🎓 <span class="text-green-400 font-medium">Focus-based Study Rooms</span> for productivity</li>
+      <li>💡 <span class="text-yellow-400 font-medium">Collaborative idea hubs</span> for innovation</li>
+      <li>🧭 <span class="text-indigo-400 font-medium">Job application tracking</span> tools for your career</li>
+      <li>🗳 <span class="text-red-400 font-medium">Online voting systems</span> for secure polling</li>
+      <li>🍱 <span class="text-pink-400 font-medium">Home food services</span> to support local talent</li>
+    </ul>
+    <p class="text-lg">
+      Simple, powerful, and accessible — WEBVERSE empowers your digital experience like never before. 🚀✨
+    </p>
+  </section>
+
+  <!-- Features Section -->
+  <main id="features" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 max-w-7xl w-full px-6 py-12 mt-32 mx-auto">
+    <div class="glass">
+      <h2 class="text-2xl font-semibold text-green-400 mb-2">🎓 Virtual Study Room</h2>
+      <p class="mb-4">A digital space with focus timers, collaborative tools, and resources for productive study sessions.</p>
+      <a href="studyroom.html" class="text-green-300 font-semibold hover:underline">Explore Study Room</a>
+    </div>
+    <div class="glass">
+      <h2 class="text-2xl font-semibold text-yellow-400 mb-2">💡 Innovate Hub</h2>
+      <p class="mb-4">An idea management platform to brainstorm, collaborate, and execute innovative solutions with your team.</p>
+      <a href="innovate.html" class="text-yellow-300 font-semibold hover:underline">Visit Innovate Hub</a>
+    </div>
+    <div class="glass">
+      <h2 class="text-2xl font-semibold text-indigo-400 mb-2">🧭 Job Tracker</h2>
+      <p class="mb-4">Track job applications, deadlines, interview status and manage your career journey with ease.</p>
+      <a href="jobtracker.html" class="text-indigo-300 font-semibold hover:underline">View Job Tracker</a>
+    </div>
+    <div class="glass">
+      <h2 class="text-2xl font-semibold text-red-400 mb-2">🗳 Online Voting System</h2>
+      <p class="mb-4">A secure and transparent online voting platform for institutions, events, and communities.</p>
+      <a href="voting.html" class="text-red-300 font-semibold hover:underline">Try Voting System</a>
+    </div>
+    <div class="glass">
+      <h2 class="text-2xl font-semibold text-pink-400 mb-2">🍱 Home Food Delights</h2>
+      <p class="mb-4">A local food discovery platform connecting home chefs with customers looking for authentic meals.</p>
+      <a href="homefood.html" class="text-pink-300 font-semibold hover:underline">Discover Food Delights</a>
+    </div>
+  </main>
+
+  <!-- Contact Section -->
+  <section id="contact" class="hidden text-center px-6 py-16 max-w-4xl mx-auto">
+    <h2 class="text-3xl font-bold mb-4">Contact Us</h2>
+    <p class="text-lg mb-6">Have questions or suggestions? We’d love to hear from you!</p>
+    <a href="mailto:support@webverse.com" class="hero-btn">📧 Email Us</a>
+  </section>
+  <script>
+    function toggleMode() {
+      const body = document.getElementById('body');
+      const toggleBtn = document.getElementById('toggleBtn');
+      const isDark = body.classList.contains('main-bg-dark');
+      body.classList.toggle('main-bg-dark');
+      body.classList.toggle('main-bg-light');
+      toggleBtn.innerHTML = isDark ? '🌞' : '🌙';
+    }
+
+    // Section toggle logic
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        const sectionId = this.getAttribute('data-section');
+
+        // Hide all sections
+        ['home', 'about', 'features', 'contact'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('hidden');
+        });
+
+        // Show selected section
+        const target = document.getElementById(sectionId);
+        if (target) target.classList.remove('hidden');
+
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
